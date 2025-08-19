@@ -1,1 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Classic Mobile Detailing | Luxury On-Demand Car Care</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --gold:#5EEAD4; /* soft teal */
+      --gold-soft:#ADD8E6; /* light blue */
+      --rich:#0a2333; /* deep blue base */
+      --ink:#0c2e3f; /* deep teal-blue */
+      --ink-2:#0b2a38;
+      --slate:#94a3b8;
+    }
+    html,body{scroll-behavior:smooth;}
+    body{font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";}
+    /* Lux accents */
+    .gold-gradient{ background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%); }
+    .gold-text{ background: linear-gradient(180deg, #ffefb7 0%, var(--gold) 60%, #8a6b12 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .glass{ backdrop-filter: blur(10px); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
+    .metal-border{ position: relative; }
+    .metal-border:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.6), rgba(255,255,255,0.15), rgba(212,175,55,0.6));
+      border-radius: inherit; z-index:-1; filter: blur(6px); opacity:.5;
+    }
+    .shine{
+      position: relative; overflow:hidden;
+    }
+    .shine:after{
+      content:"";
+      position:absolute; top:-150%; left:-50%;
+      width:50%; height:400%;
+      background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.2) 45%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.2) 55%, transparent 100%);
+      transform: rotate(15deg); animation: sweep 5s infinite;
+    }
+    @keyframes sweep{
+      0%{ transform: translateX(-200%) rotate(15deg); }
+      60%{ transform: translateX(300%) rotate(15deg); }
+      100%{ transform: translateX(300%) rotate(15deg); }
+    }
+    /* Sparkle icon animation */
+    .sparkle{ animation: twinkle 2.2s infinite ease-in-out; }
+    @keyframes twinkle{
+      0%,100%{ opacity:.2; transform: scale(0.95) rotate(0deg); }
+      50%{ opacity:1; transform: scale(1.05) rotate(12deg); }
+    }
+    /* Simple carousel */
+    .carousel-track{ transition: transform .6s ease; }
+    /* Date input color on dark */
+    input[type="date"]::-webkit-calendar-picker-indicator{
+      filter: invert(1);
+    }
+    /* Buttons focus ring for accessibility */
+    .focus-ring:focus{ outline: 3px solid rgba(34,211,238,.55); outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-[radial-gradient(1200px_600px_at_70%_-10%,rgba(94,234,212,0.10),transparent_60%),radial-gradient(800px_400px_at_10%_20%,rgba(173,216,230,0.20),transparent_60%),linear-gradient(180deg,#0a2333,#0c2e3f_50%,#0b2a38_100%)] text-slate-100">
+
+  <!-- Top Bar -->
+  <div class="w-full border-b border-white/10 bg-black/30">
+    <div class="max-w-7xl mx-auto px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-3">
+        <span class="text-xs tracking-wider uppercase text-slate-300">Serving</span>
+        <span class="text-slate-100">La Quinta, CA & surrounding</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="text-slate-300 hover:text-white transition" href="https://maps.apple.com/?q=Forbes%20cir%2C%20La%20Quinta%2C%20CA%2092253" target="_blank" rel="noopener">Forbes Cir, La Quinta, CA 92253</a>
+        <a class="text-slate-100 font-semibold hover:gold-text transition" href="tel:+18054537375">(805) 453-7375</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-black/50 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Simple luxury car mark -->
+        <div class="w-10 h-10 rounded-full gold-gradient grid place-items-center shadow-lg">
+          <svg class="w-6 h-6 text-slate-900" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 14c0-1.1.9-2 2-2h2l2-3h6l2 3h2c1.1 0 2 .9 2 2v2h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-2zM8 12h8l-1.2-1.8a2 2 0 0 0-1.66-.9H10.9a2 2 0 0 0-1.66.9L8 12z"/>
+          </svg>
+        </div>
+        <span class="text-xl sm:text-2xl font-extrabold tracking-wide" style="background:linear-gradient(180deg,#e6fbff 0%, #5EEAD4 60%, #2bb5a8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Classic Mobile Detailing</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-slate-300">
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#gallery" class="hover:text-white transition">Gallery</a>
+        <a href="#booking" class="hover:text-white transition">Booking</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:+18054537375" class="hidden sm:inline-flex px-4 py-2 rounded-full glass hover:bg-white/10 transition focus-ring">Call</a>
+        <a href="#booking" class="px-5 py-2 rounded-full gold-gradient text-slate-900 font-semibold shadow-lg hover:opacity-95 focus-ring">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full gold-gradient opacity-20 blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full gold-gradient opacity-10 blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid lg:grid-cols-1 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-teal-300/20 text-xs uppercase tracking-widest text-slate-200">
+          <svg class="w-4 h-4 sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>
+          Mobile Luxury Detailing
+        </span>
+        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          Elevate your ride with a showroom shine
+        </h1>
+        <p class="mt-5 text-slate-300 max-w-xl">
+          Premium on-site detailing in La Quinta, CA. We bring deep care, flawless finishes, and a touch of gold—right to your driveway.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#booking" class="shine px-6 py-3 rounded-full gold-gradient text-black font-semibold shadow-xl hover:opacity-95 focus-ring">Book Your Detail</a>
+          <a href="tel:+18054537375" class="px-6 py-3 rounded-full glass hover:bg-white/10 transition focus-ring">Call (805) 453-7375</a>
+        </div>
+        <div class="mt-8 flex items-center gap-6 text-sm text-slate-300">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21z"/></svg>
+            5-Star Care
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 7.07 2.93L12 12l-2.12-2.12A3 3 0 0 0 6 12a3 3 0 0 0 6 0"/></svg>
+            Eco-Friendly
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h18M12 3v18"/></svg>
+            Fully Mobile
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Signature Packages</h2>
+      <p class="mt-3 text-slate-300">Curated care for every finish. Choose a package and book in minutes.</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <!-- Express -->
+      <div class="metal-border rounded-2xl p-[1px]">
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 h-full flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-bold">Express Refresh</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-black/40 border border-white/10">1.5 hrs</span>
+          </div>
+          <p class="mt-2 text-slate-300 text-sm">Quick glow-up: exterior wash, wheels, interior vacuum, and wipe-down.</p>
+          <div class="mt-4 text-3xl font-extrabold" style="background:linear-gradient(180deg,#e6fbff 0%, #5EEAD4 60%, #2bb5a8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">$99</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>• Foam bath & hand dry</li>
+            <li>• Wheels & tires dressed</li>
+            <li>• Interior vacuum</li>
+            <li>• Interior wipe-down</li>
+          </ul>
+          <button data-select-package="Express" class="mt-6 w-full px-4 py-3 rounded-xl gold-gradient text-slate-900 font-semibold hover:opacity-95 focus-ring">Select & Book</button>
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="metal-border rounded-2xl p-[1px] relative">
+        <div class="absolute -top-3 right-4 text-[10px] tracking-widest px-2 py-1 rounded-full gold-gradient text-slate-900 font-semibold shadow">Popular</div>
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 p-6 h-full flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-bold">Signature Detail</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-black/40 border border-white/10">3 hrs</span>
+          </div>
+          <p class="mt-2 text-slate-300 text-sm">Inside-out reset: paint decon, sealant, interior deep clean, and dressing.</p>
+          <div class="mt-4 text-3xl font-extrabold" style="background:linear-gradient(180deg,#e6fbff 0%, #5EEAD4 60%, #2bb5a8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">$199</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>• Clay & 6-month sealant</li>
+            <li>• Interior steam & protect</li>
+            <li>• Wheel wells cleaned</li>
+            <li>• Glass polish</li>
+          </ul>
+          <button data-select-package="Signature" class="mt-6 w-full px-4 py-3 rounded-xl gold-gradient text-slate-900 font-semibold hover:opacity-95 focus-ring">Select & Book</button>
+        </div>
+      </div>
+
+      <!-- Platinum -->
+      <div class="metal-border rounded-2xl p-[1px]">
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 h-full flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-bold">Platinum Protection</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-black/40 border border-white/10">4 hrs</span>
+          </div>
+          <p class="mt-2 text-slate-300 text-sm">Premium finish: paint enhancement, ceramic boost, and interior protection.</p>
+          <div class="mt-4 text-3xl font-extrabold" style="background:linear-gradient(180deg,#e6fbff 0%, #5EEAD4 60%, #2bb5a8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">$299</div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>• Light polish</li>
+            <li>• Ceramic topper</li>
+            <li>• Interior fabric guard</li>
+            <li>• Engine bay tidy</li>
+          </ul>
+          <button data-select-package="Platinum" class="mt-6 w-full px-4 py-3 rounded-xl gold-gradient text-slate-900 font-semibold hover:opacity-95 focus-ring">Select & Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Pristine Finishes</h2>
+      <p class="mt-3 text-slate-300">A few shiny moments. Imagine your car here.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="rounded-2xl overflow-hidden glass p-4 hover:bg-white/10 transition">
+        <div class="rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 relative">
+          <svg class="w-full h-40 text-slate-100" viewBox="0 0 400 200" fill="none">
+            <rect x="10" y="120" width="380" height="40" rx="10" fill="currentColor" opacity=".15"/>
+            <path d="M40 120 C80 90, 130 70, 210 70 C280 70, 330 90, 360 110" stroke="currentColor" stroke-width="5"/>
+            <circle cx="140" cy="125" r="15" stroke="currentColor" stroke-width="4"/>
+            <circle cx="300" cy="125" r="15" stroke="currentColor" stroke-width="4"/>
+            <g class="sparkle" transform="translate(300,60)">
+              <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="currentColor" opacity=".8"/>
+            </g>
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs bg-black/50 border border-white/10">Exterior Gloss</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="rounded-2xl overflow-hidden glass p-4 hover:bg-white/10 transition">
+        <div class="rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 relative">
+          <svg class="w-full h-40 text-slate-100" viewBox="0 0 400 200" fill="none">
+            <rect x="80" y="60" width="240" height="80" rx="10" fill="currentColor" opacity=".1"/>
+            <path d="M100 120 h200" stroke="currentColor" stroke-width="4" opacity=".7"/>
+            <path d="M120 100 h160" stroke="currentColor" stroke-width="4" opacity=".7"/>
+            <g class="sparkle" transform="translate(260,80)">
+              <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="currentColor" opacity=".8"/>
+            </g>
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs bg-black/50 border border-white/10">Interior Detail</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="rounded-2xl overflow-hidden glass p-4 hover:bg-white/10 transition">
+        <div class="rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 relative">
+          <svg class="w-full h-40 text-slate-100" viewBox="0 0 400 200" fill="none">
+            <path d="M50 130 C90 120, 150 110, 210 110 C270 110, 320 120, 350 130" stroke="currentColor" stroke-width="6" opacity=".6"/>
+            <rect x="70" y="120" width="40" height="20" rx="4" fill="currentColor" opacity=".2"/>
+            <rect x="290" y="120" width="40" height="20" rx="4" fill="currentColor" opacity=".2"/>
+            <g class="sparkle" transform="translate(190,85)">
+              <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="currentColor" opacity=".8"/>
+            </g>
+          </svg>
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs bg-black/50 border border-white/10">Wheel & Tire Care</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Book Your Detail</h2>
+      <p class="mt-3 text-slate-300">Pick a package, choose a time, and we’ll come to you.</p>
+    </div>
+
+    <!-- Demo disclosure -->
+    <div class="mt-6 rounded-xl glass border border-amber-300/20 p-4 flex items-start gap-3">
+      <svg class="w-5 h-5 text-amber-300 mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7h2v6h-2V7zm0 8h2v2h-2v-2z"/><path d="M1 21h22L12 2 1 21z"/></svg>
+      <p class="text-sm text-slate-200">
+        Demo Booking: This is a working sample for scheduling on this page only. It won’t send emails or texts. You’ll get an on-screen confirmation and an optional calendar download.
+      </p>
+    </div>
+
+    <div class="mt-8 grid lg:grid-cols-3 gap-6">
+      <!-- Booking form -->
+      <div class="lg:col-span-2 metal-border rounded-2xl p-[1px]">
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 p-6 md:p-8">
+          <form id="bookingForm" class="space-y-6">
+            <!-- Package -->
+            <div>
+              <label class="block text-sm text-slate-300 mb-2">Package</label>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <button type="button" data-package="Express" class="pkg-btn px-4 py-3 rounded-xl glass hover:bg-white/10 transition focus-ring flex items-center justify-between">
+                  <span>Express</span><span class="text-slate-400 text-sm">$99</span>
+                </button>
+                <button type="button" data-package="Signature" class="pkg-btn px-4 py-3 rounded-xl glass hover:bg-white/10 transition focus-ring flex items-center justify-between">
+                  <span>Signature</span><span class="text-slate-400 text-sm">$199</span>
+                </button>
+                <button type="button" data-package="Platinum" class="pkg-btn px-4 py-3 rounded-xl glass hover:bg-white/10 transition focus-ring flex items-center justify-between">
+                  <span>Platinum</span><span class="text-slate-400 text-sm">$299</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vehicle -->
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Vehicle Type</label>
+                <select id="vehicleType" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring">
+                  <option value="Car">Car</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Truck">Truck</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Preferred Date</label>
+                <input id="date" type="date" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring"/>
+              </div>
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Time</label>
+                <div id="timeSlots" class="grid grid-cols-2 gap-2">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div>
+              <label class="block text-sm text-slate-300 mb-2">Add-ons</label>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <label class="flex items-center gap-3 px-4 py-3 rounded-xl glass cursor-pointer hover:bg-white/10">
+                  <input type="checkbox" value="Pet Hair" data-price="35" class="addon accent-[var(--gold)]">
+                  <span class="text-sm">Pet Hair +$35</span>
+                </label>
+                <label class="flex items-center gap-3 px-4 py-3 rounded-xl glass cursor-pointer hover:bg-white/10">
+                  <input type="checkbox" value="Odor Removal" data-price="45" class="addon accent-[var(--gold)]">
+                  <span class="text-sm">Odor Removal +$45</span>
+                </label>
+                <label class="flex items-center gap-3 px-4 py-3 rounded-xl glass cursor-pointer hover:bg-white/10">
+                  <input type="checkbox" value="Engine Bay" data-price="25" class="addon accent-[var(--gold)]">
+                  <span class="text-sm">Engine Bay +$25</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Name</label>
+                <input id="name" type="text" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring" required>
+              </div>
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Phone</label>
+                <input id="phone" type="tel" placeholder="(805) 555-1234" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring" required>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-slate-300 mb-2">Email</label>
+                <input id="email" type="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-slate-300 mb-2">Service Address</label>
+                <input id="serviceAddress" type="text" placeholder="Street, City, ZIP" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring">
+                <p class="mt-1 text-xs text-slate-400">We’re based near Forbes Cir, La Quinta, CA 92253</p>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-slate-300 mb-2">Notes (optional)</label>
+                <textarea id="notes" rows="3" placeholder="Anything we should know?" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus-ring"></textarea>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div id="priceBox" class="px-4 py-3 rounded-xl bg-black/40 border border-white/10">
+                <div class="text-sm text-slate-300">Estimated Total</div>
+                <div class="text-2xl font-extrabold gold-text" id="totalPrice">$0</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="px-6 py-3 rounded-xl gold-gradient text-black font-semibold shadow-lg hover:opacity-95 focus-ring">Confirm Booking</button>
+                <button type="button" id="resetBtn" class="px-6 py-3 rounded-xl glass hover:bg-white/10 transition focus-ring">Reset</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="metal-border rounded-2xl p-[1px]">
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 p-6 md:p-8 h-full">
+          <h3 class="text-xl font-bold">Your Selection</h3>
+          <div class="mt-4 space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Package</span>
+              <span id="summaryPackage" class="font-semibold">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Vehicle</span>
+              <span id="summaryVehicle" class="font-semibold">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Date</span>
+              <span id="summaryDate" class="font-semibold">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Time</span>
+              <span id="summaryTime" class="font-semibold">—</span>
+            </div>
+            <div>
+              <span class="text-slate-300">Add-ons</span>
+              <div id="summaryAddons" class="mt-1 text-slate-100">—</div>
+            </div>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <h4 class="font-semibold mb-2">Your Bookings (this device)</h4>
+            <ul id="myBookings" class="space-y-3 text-sm">
+              <li class="text-slate-400">No bookings yet.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Guests Love the Glow</h2>
+      <p class="mt-3 text-slate-300">A few kind words from happy drivers.</p>
+    </div>
+    <div class="mt-8 rounded-2xl glass p-6 overflow-hidden">
+      <div class="carousel-track flex gap-6" id="carousel">
+        <div class="min-w-full">
+          <div class="metal-border rounded-2xl p-[1px]">
+            <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/40 p-6">
+              <p class="text-lg">“Looks better than the day I bought it. The shine is unreal!”</p>
+              <div class="mt-4 text-sm text-slate-300">— Alex R., La Quinta</div>
+            </div>
+          </div>
+        </div>
+        <div class="min-w-full">
+          <div class="metal-border rounded-2xl p-[1px]">
+            <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/40 p-6">
+              <p class="text-lg">“On time, professional, and meticulous. Highly recommend the Signature.”</p>
+              <div class="mt-4 text-sm text-slate-300">— Priya S., Indio</div>
+            </div>
+          </div>
+        </div>
+        <div class="min-w-full">
+          <div class="metal-border rounded-2xl p-[1px]">
+            <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/40 p-6">
+              <p class="text-lg">“Convenient and the finish lasts. Worth every penny.”</p>
+              <div class="mt-4 text-sm text-slate-300">— Mateo D., Palm Desert</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button class="w-2 h-2 rounded-full bg-white/60" data-slide="0" aria-label="Slide 1"></button>
+        <button class="w-2 h-2 rounded-full bg-white/30" data-slide="1" aria-label="Slide 2"></button>
+        <button class="w-2 h-2 rounded-full bg-white/30" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked</h2>
+      <p class="mt-3 text-slate-300">Quick answers before we arrive.</p>
+    </div>
+    <div class="mt-8 space-y-4">
+      <!-- Item -->
+      <details class="rounded-xl glass p-5">
+        <summary class="cursor-pointer font-semibold">What do you need from me?</summary>
+        <p class="mt-3 text-slate-300">Just access to your car and space to work. We bring water, power, and premium products.</p>
+      </details>
+      <details class="rounded-xl glass p-5">
+        <summary class="cursor-pointer font-semibold">How long does it take?</summary>
+        <p class="mt-3 text-slate-300">Express ~1.5 hrs, Signature ~3 hrs, Platinum ~4 hrs. Times vary by vehicle size and add-ons.</p>
+      </details>
+      <details class="rounded-xl glass p-5">
+        <summary class="cursor-pointer font-semibold">What areas do you serve?</summary>
+        <p class="mt-3 text-slate-300">Based near Forbes Cir, La Quinta, CA — we serve nearby desert cities too.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+      <div class="metal-border rounded-2xl p-[1px]">
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 p-6 md:p-8 h-full">
+          <h3 class="text-2xl font-bold">Get in Touch</h3>
+          <p class="mt-2 text-slate-300">Classic Mobile Detailing</p>
+          <div class="mt-4 space-y-2 text-slate-200">
+            <p>Address: Forbes Cir, La Quinta, CA 92253</p>
+            <p>Phone: <a class="font-semibold hover:gold-text" href="tel:+18054537375">(805) 453-7375</a></p>
+          </div>
+          <div class="mt-6 grid sm:grid-cols-2 gap-3">
+            <a href="tel:+18054537375" class="px-5 py-3 rounded-xl glass hover:bg-white/10 focus-ring text-center">Call Now</a>
+            <a href="#booking" class="px-5 py-3 rounded-xl gold-gradient text-black font-semibold hover:opacity-95 focus-ring text-center">Book a Slot</a>
+          </div>
+          <p class="mt-6 text-sm text-slate-400">Hours: 7 days • 8am – 6pm</p>
+        </div>
+      </div>
+      <div class="rounded-2xl glass p-6 md:p-8">
+        <h4 class="font-semibold">Service Area Snapshot</h4>
+        <!-- Simple map illustration -->
+        <div class="mt-4 relative rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 h-64 overflow-hidden">
+          <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 30%, #fff 1px, transparent 1px), radial-gradient(circle at 80% 70%, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+          <div class="absolute inset-8 border border-white/10 rounded-lg"></div>
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div class="flex items-center gap-2">
+              <svg class="w-6 h-6 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+              <span class="text-sm">La Quinta</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-slate-300 text-sm">We come to you anywhere within our local radius. Ask if you’re nearby!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-black/40">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full gold-gradient"></div>
+          <span class="font-bold gold-text">Classic Mobile Detailing</span>
+        </div>
+        <p class="mt-3 text-slate-400 text-sm">
+          Luxury on-demand detailing in La Quinta, CA.
+        </p>
+      </div>
+      <div>
+        <h5 class="font-semibold mb-3">Quick Links</h5>
+        <ul class="space-y-2 text-slate-300">
+          <li><a class="hover:text-white" href="#services">Services</a></li>
+          <li><a class="hover:text-white" href="#booking">Booking</a></li>
+          <li><a class="hover:text-white" href="#faq">FAQ</a></li>
+          <li><a class="hover:text-white" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-semibold mb-3">Contact</h5>
+        <p class="text-slate-300">Forbes Cir, La Quinta, CA 92253</p>
+        <p class="text-slate-300"><a href="tel:+18054537375" class="hover:gold-text">(805) 453-7375</a></p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-slate-500 pb-8">© <span id="year"></span> Classic Mobile Detailing. All rights reserved.</div>
+  </footer>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur hidden items-center justify-center p-6">
+    <div class="metal-border rounded-2xl p-[1px] max-w-lg w-full">
+      <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 p-6">
+        <div class="flex items-start justify-between">
+          <h3 class="text-xl font-bold">Booking Confirmed</h3>
+          <button id="closeModal" class="px-3 py-1 rounded-lg glass hover:bg-white/10 focus-ring">Close</button>
+        </div>
+        <p class="mt-2 text-slate-300 text-sm">You’re all set! Here are your details:</p>
+        <div id="confirmDetails" class="mt-4 text-sm space-y-2"></div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a id="icsDownload" download="Classic-Detail.ics" class="px-5 py-2 rounded-xl gold-gradient text-black font-semibold hover:opacity-95 focus-ring">Add to Calendar</a>
+          <button id="goToBookings" class="px-5 py-2 rounded-xl glass hover:bg-white/10 focus-ring">View My Bookings</button>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">Demo: Saved to this device only.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Carousel
+    (function(){
+      const track = document.getElementById('carousel');
+      const dots = Array.from(document.querySelectorAll('[data-slide]'));
+      let current = 0;
+      function go(i){
+        current = i;
+        track.style.transform = 'translateX(' + (-i*100) + '%)';
+        dots.forEach((d,idx)=> d.className = 'w-2 h-2 rounded-full ' + (idx===i ? 'bg-white/60' : 'bg-white/30'));
+      }
+      dots.forEach(d=> d.addEventListener('click', ()=> go(parseInt(d.dataset.slide))));
+      setInterval(()=> go((current+1)%3), 4000);
+    })();
+
+    // Booking Data
+    const packages = {
+      Express: { price: 99, duration: 1.5 },
+      Signature: { price: 199, duration: 3 },
+      Platinum: { price: 299, duration: 4 }
+    };
+    const vehicleMult = { Car: 1, SUV: 1.15, Truck: 1.25 };
+
+    const state = {
+      package: null,
+      vehicle: 'Car',
+      date: null,
+      time: null,
+      addons: [],
+      name: '',
+      phone: '',
+      email: '',
+      address: '',
+      notes: ''
+    };
+
+    const els = {
+      pkgBtns: Array.from(document.querySelectorAll('.pkg-btn')),
+      timeSlots: document.getElementById('timeSlots'),
+      vehicleType: document.getElementById('vehicleType'),
+      date: document.getElementById('date'),
+      totalPrice: document.getElementById('totalPrice'),
+      summary: {
+        pkg: document.getElementById('summaryPackage'),
+        vehicle: document.getElementById('summaryVehicle'),
+        date: document.getElementById('summaryDate'),
+        time: document.getElementById('summaryTime'),
+        addons: document.getElementById('summaryAddons'),
+      },
+      myBookings: document.getElementById('myBookings'),
+      form: document.getElementById('bookingForm'),
+      reset: document.getElementById('resetBtn'),
+      modal: document.getElementById('confirmModal'),
+      closeModal: document.getElementById('closeModal'),
+      confirmDetails: document.getElementById('confirmDetails'),
+      icsDownload: document.getElementById('icsDownload'),
+      goToBookings: document.getElementById('goToBookings'),
+    };
+
+    // Initialize date min = today
+    const today = new Date();
+    const iso = (d)=> d.toISOString().slice(0,10);
+    els.date.min = iso(today);
+
+    // Package selectors in services cards
+    document.querySelectorAll('[data-select-package]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pkg = btn.getAttribute('data-select-package');
+        setPackage(pkg);
+        document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // Package buttons in form
+    els.pkgBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        setPackage(btn.dataset.package);
+      });
+    });
+
+    function setPackage(name){
+      state.package = name;
+      els.pkgBtns.forEach(b=>{
+        b.classList.remove('ring-2','ring-amber-300','bg-white/10');
+        if(b.dataset.package===name){
+          b.classList.add('ring-2','ring-amber-300','bg-white/10');
+        }
+      });
+      refreshSummary();
+      refreshPrice();
+      buildTimeSlots(); // duration affects availability
+    }
+
+    // Vehicle change
+    els.vehicleType.addEventListener('change', ()=>{
+      state.vehicle = els.vehicleType.value;
+      refreshSummary(); refreshPrice();
+    });
+
+    // Date change
+    els.date.addEventListener('change', ()=>{
+      state.date = els.date.value || null;
+      state.time = null;
+      buildTimeSlots();
+      refreshSummary();
+    });
+
+    // Addons
+    const addonInputs = Array.from(document.querySelectorAll('.addon'));
+    addonInputs.forEach(a=>{
+      a.addEventListener('change', ()=>{
+        state.addons = addonInputs.filter(x=>x.checked).map(x=>({ name:x.value, price: parseFloat(x.dataset.price) }));
+        refreshSummary(); refreshPrice();
+      });
+    });
+
+    // Form fields
+    document.getElementById('name').addEventListener('input', e=> state.name = e.target.value);
+    document.getElementById('phone').addEventListener('input', e=> state.phone = e.target.value);
+    document.getElementById('email').addEventListener('input', e=> state.email = e.target.value);
+    document.getElementById('serviceAddress').addEventListener('input', e=> state.address = e.target.value);
+    document.getElementById('notes').addEventListener('input', e=> state.notes = e.target.value);
+
+    // Reset
+    els.reset.addEventListener('click', ()=>{
+      els.form.reset();
+      state.package = null;
+      state.vehicle = 'Car';
+      els.vehicleType.value = 'Car';
+      state.date = null; els.date.value = '';
+      state.time = null;
+      state.addons = [];
+      addonInputs.forEach(a=> a.checked=false);
+      els.pkgBtns.forEach(b=> b.classList.remove('ring-2','ring-amber-300','bg-white/10'));
+      refreshSummary(); refreshPrice(); buildTimeSlots();
+    });
+
+    // Price calculation
+    function calcPrice(){
+      if(!state.package) return 0;
+      let base = packages[state.package].price;
+      base *= vehicleMult[state.vehicle || 'Car'];
+      const extra = (state.addons||[]).reduce((s,a)=> s + a.price, 0);
+      return Math.round((base + extra)*100)/100;
+    }
+
+    function refreshPrice(){
+      const price = calcPrice();
+      els.totalPrice.textContent = price ? `$${price}` : '$0';
+    }
+
+    function refreshSummary(){
+      els.summary.pkg.textContent = state.package || '—';
+      els.summary.vehicle.textContent = state.vehicle || '—';
+      els.summary.date.textContent = state.date ? new Date(state.date).toDateString() : '—';
+      els.summary.time.textContent = state.time || '—';
+      els.summary.addons.innerHTML = (state.addons && state.addons.length)
+        ? state.addons.map(a=> a.name + ` (+$${a.price})`).join(', ')
+        : '—';
+    }
+
+    // Time slots
+    function getBookings(){
+      try{ return JSON.parse(localStorage.getItem('cmd_bookings')||'[]'); }catch(e){ return []; }
+    }
+    function setBookings(arr){
+      localStorage.setItem('cmd_bookings', JSON.stringify(arr));
+    }
+
+    function buildTimeSlots(){
+      els.timeSlots.innerHTML = '';
+      const date = state.date;
+      const pkg = state.package;
+      const duration = pkg ? packages[pkg].duration : 0;
+
+      if(!date){
+        const hint = document.createElement('div');
+        hint.className = 'col-span-2 text-slate-400 text-sm';
+        hint.textContent = 'Pick a date to see times';
+        els.timeSlots.appendChild(hint);
+        return;
+      }
+      if(!pkg){
+        const hint = document.createElement('div');
+        hint.className = 'col-span-2 text-slate-400 text-sm';
+        hint.textContent = 'Select a package to show times';
+        els.timeSlots.appendChild(hint);
+        return;
+      }
+
+      const start = 8; // 8am
+      const end = 18; // 6pm
+      const increment = 30; // minutes
+
+      const reserved = blockedRanges(date); // array of [startMin, endMin]
+      const slots = [];
+
+      for(let h=start; h<end; h++){
+        for(let m=0; m<60; m+=increment){
+          const startMin = h*60 + m;
+          const endMin = startMin + duration*60;
+          if(endMin > end*60) continue; // overflow business hours
+          // check overlap with reserved
+          const overlaps = reserved.some(([bStart,bEnd])=> !(endMin<=bStart || startMin>=bEnd));
+          slots.push({ label: toLabel(h,m), value: `${pad(h)}:${pad(m)}`, disabled: overlaps });
+        }
+      }
+
+      slots.forEach(s=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.className = 'px-3 py-2 rounded-lg text-sm ' + (s.disabled ? 'bg-black/20 border border-white/5 text-slate-500 cursor-not-allowed' : 'glass hover:bg-white/10 focus-ring');
+        if(!s.disabled){
+          b.addEventListener('click', ()=>{
+            state.time = s.value;
+            // highlight selection
+            Array.from(els.timeSlots.children).forEach(c=> c.classList.remove('ring-2','ring-amber-300','bg-white/10'));
+            b.classList.add('ring-2','ring-amber-300','bg-white/10');
+            refreshSummary();
+          });
+        }
+        els.timeSlots.appendChild(b);
+      });
+    }
+
+    function blockedRanges(dateStr){
+      const list = getBookings().filter(b=> b.date === dateStr);
+      return list.map(b=>{
+        const start = toMinutes(b.time);
+        const end = start + (packages[b.package]?.duration || 2)*60;
+        return [start,end];
+      });
+    }
+
+    function toMinutes(hhmm){
+      const [h,m] = hhmm.split(':').map(Number);
+      return h*60+m;
+    }
+    function toLabel(h,m){
+      const ampm = h>=12 ? 'PM':'AM';
+      const hr = h%12===0 ? 12 : h%12;
+      return hr + ':' + pad(m) + ' ' + ampm;
+    }
+    function pad(n){ return String(n).padStart(2,'0'); }
+
+    // Form submission
+    els.form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // Basic checks
+      if(!state.package){ alert('Please select a package.'); return; }
+      if(!state.date){ alert('Please choose a date.'); return; }
+      if(!state.time){ alert('Please choose a time.'); return; }
+      if(!state.name || !state.phone){ alert('Please enter your name and phone.'); return; }
+
+      const booking = {
+        id: 'BKG-' + Math.random().toString(36).slice(2,8).toUpperCase(),
+        package: state.package,
+        vehicle: state.vehicle,
+        date: state.date,
+        time: state.time,
+        addons: state.addons || [],
+        price: calcPrice(),
+        name: state.name,
+        phone: state.phone,
+        email: state.email,
+        address: state.address,
+        notes: state.notes,
+        createdAt: new Date().toISOString()
+      };
+
+      // Save
+      const all = getBookings();
+      all.push(booking);
+      setBookings(all);
+
+      // Update UI
+      buildTimeSlots();
+      refreshMyBookings();
+      showConfirmation(booking);
+    });
+
+    function refreshMyBookings(){
+      const list = getBookings().sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+      els.myBookings.innerHTML = '';
+      if(!list.length){
+        const li = document.createElement('li');
+        li.className = 'text-slate-400';
+        li.textContent = 'No bookings yet.';
+        els.myBookings.appendChild(li);
+        return;
+      }
+      list.forEach(b=>{
+        const li = document.createElement('li');
+        li.className = 'rounded-lg bg-black/30 border border-white/10 p-3';
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-3';
+        const left = document.createElement('div');
+        left.innerHTML = '<span class="font-semibold">'+b.package+'</span> • '+new Date(b.date).toDateString()+' @ '+b.time;
+        const right = document.createElement('div');
+        const cancel = document.createElement('button');
+        cancel.textContent = 'Cancel';
+        cancel.className = 'px-3 py-1 rounded-lg glass hover:bg-white/10 focus-ring text-xs';
+        cancel.addEventListener('click', ()=>{
+          const remaining = getBookings().filter(x=> x.id !== b.id);
+          setBookings(remaining);
+          refreshMyBookings();
+          buildTimeSlots();
+        });
+        right.appendChild(cancel);
+        top.appendChild(left); top.appendChild(right);
+        const sub = document.createElement('div');
+        sub.className = 'mt-2 text-xs text-slate-300';
+        sub.textContent = b.vehicle + (b.addons.length ? ' • Add-ons: ' + b.addons.map(a=> a.name).join(', ') : '');
+        li.appendChild(top); li.appendChild(sub);
+        els.myBookings.appendChild(li);
+      });
+    }
+
+    function showConfirmation(b){
+      els.confirmDetails.innerHTML = `
+        <div><span class="text-slate-300">Booking #</span> <span class="font-semibold">${b.id}</span></div>
+        <div><span class="text-slate-300">When</span> <span class="font-semibold">${new Date(b.date).toDateString()} @ ${b.time}</span></div>
+        <div><span class="text-slate-300">Package</span> <span class="font-semibold">${b.package} (${b.vehicle})</span></div>
+        <div><span class="text-slate-300">Add-ons</span> <span class="font-semibold">${b.addons.length? b.addons.map(a=> a.name + ' (+$'+a.price+')').join(', ') : 'None'}</span></div>
+        <div><span class="text-slate-300">Estimate</span> <span class="font-semibold">$${b.price}</span></div>
+        <div class="text-slate-300">Address</div>
+        <div class="font-semibold">${b.address || '—'}</div>
+      `;
+      const dtStart = b.date.replace(/-/g,'') + 'T' + b.time.replace(':','') + '00';
+      const duration = Math.round((packages[b.package]?.duration || 2)*60);
+      const dtEnd = addMinutesToISO(b.date, b.time, duration).replace(/[-:]/g,'').replace('.000','').replace('Z','');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Classic Mobile Detailing//EN',
+        'BEGIN:VEVENT',
+        'UID:'+b.id,
+        'DTSTAMP:'+ new Date().toISOString().replace(/[-:]/g,'').replace('.000','').replace('Z','Z'),
+        'DTSTART:'+ dtStart,
+        'DTEND:'+ dtEnd,
+        'SUMMARY:Classic Mobile Detailing - '+b.package,
+        'DESCRIPTION:Booking '+b.id+'%5Cn'+(b.addons.length? 'Add-ons: '+b.addons.map(a=>a.name).join(', ') : 'No add-ons'),
+        'LOCATION:'+ encodeURIComponent(b.address || 'La Quinta, CA'),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      els.icsDownload.href = 'data:text/calendar;charset=utf8,' + ics;
+      els.modal.classList.remove('hidden');
+      els.modal.classList.add('flex');
+    }
+
+    function addMinutesToISO(dateStr, timeStr, mins){
+      const [H,M] = timeStr.split(':').map(Number);
+      const d = new Date(dateStr + 'T' + pad(H) + ':' + pad(M) + ':00');
+      d.setMinutes(d.getMinutes()+mins);
+      return d.toISOString();
+    }
+
+    els.closeModal.addEventListener('click', ()=>{
+      els.modal.classList.add('hidden'); els.modal.classList.remove('flex');
+    });
+    els.goToBookings.addEventListener('click', ()=>{
+      els.modal.classList.add('hidden'); els.modal.classList.remove('flex');
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    });
+    els.modal.addEventListener('click', (e)=>{
+      if(e.target===els.modal){ els.closeModal.click(); }
+    });
+
+    // Initial
+    refreshSummary(); refreshPrice(); buildTimeSlots(); refreshMyBookings();
+
+    // Default select Signature
+    setPackage('Signature');
+
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971b1a4477c16a42',t:'MTc1NTYyMTczMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
 
